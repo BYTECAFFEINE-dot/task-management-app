@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Task Management App</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:500px;
+background:white;
+border-radius:20px;
+padding:30px;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+h1{
+text-align:center;
+color:#2563eb;
+margin-bottom:25px;
+}
+
+.input-box{
+display:flex;
+gap:10px;
+}
+
+input{
+flex:1;
+padding:14px;
+border:2px solid #ddd;
+border-radius:10px;
+outline:none;
+}
+
+input:focus{
+border-color:#2563eb;
+}
+
+button{
+padding:14px 20px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+background:#1749c7;
+}
+
+.task-list{
+margin-top:25px;
+}
+
+.task{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:15px;
+
+margin-bottom:12px;
+
+background:#f3f4f6;
+
+border-radius:10px;
+
+animation:fade .3s;
+}
+
+.task.completed span{
+text-decoration:line-through;
+opacity:.6;
+}
+
+.actions{
+display:flex;
+gap:8px;
+}
+
+.complete{
+background:#10b981;
+}
+
+.delete{
+background:#ef4444;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.empty{
+text-align:center;
+padding:20px;
+color:gray;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📋 Task Manager</h1>
+
+<div class="input-box">
+
+<input
+id="taskInput"
+placeholder="Enter task...">
+
+<button onclick="addTask()">
+Add
+</button>
+
+</div>
+
+<div
+class="task-list"
+id="taskList">
+
+<div class="empty">
+No tasks yet
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let tasks=[];
+
+function renderTasks(){
+
+const taskList=
+document.getElementById("taskList");
+
+if(tasks.length===0){
+
+taskList.innerHTML=
+`<div class="empty">
+No tasks yet
+</div>`;
+
+return;
+
+}
+
+taskList.innerHTML="";
+
+tasks.forEach((task,index)=>{
+
+taskList.innerHTML+=`
+
+<div class="task ${task.completed ? "completed" : ""}">
+
+<span>
+
+${task.text}
+
+</span>
+
+<div class="actions">
+
+<button
+class="complete"
+onclick="toggleTask(${index})">
+
+✔
+
+</button>
+
+<button
+class="delete"
+onclick="deleteTask(${index})">
+
+✖
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function addTask(){
+
+const input=
+document.getElementById("taskInput");
+
+if(input.value==="")
+return;
+
+tasks.push({
+
+text:input.value,
+
+completed:false
+
+});
+
+input.value="";
+
+renderTasks();
+
+}
+
+function toggleTask(index){
+
+tasks[index].completed=
+!tasks[index].completed;
+
+renderTasks();
+
+}
+
+function deleteTask(index){
+
+tasks.splice(index,1);
+
+renderTasks();
+
+}
+
+document
+.getElementById("taskInput")
+.addEventListener(
+"keypress",
+function(e){
+
+if(e.key==="Enter"){
+
+addTask();
+
+}
+
+}
+);
+
+</script>
+
+</body>
+</html>
